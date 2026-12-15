@@ -101,6 +101,7 @@ Títulos de sección centrados (como en las páginas de cursos); el texto largo,
 - **Cursos de ejemplo** alineados con lo que enseña la marca (IA, diseño, edición). Siguen marcados como ejemplo hasta tener la oferta real.
 - **Contacto:** WhatsApp +51 953 873 357 y correo potenciate275@gmail.com, tomados de sus redes y aprobados por el cliente el 14 de diciembre de 2026. Se enlazan Instagram, TikTok y Facebook.
 - **Logo:** `logo.png`, el símbolo original que envió el cliente recortado en un disco negro, para que se lea igual sobre blanco y sobre negro. Sale de una imagen de 595 px: para imprimir hace falta el archivo original en vector.
+- **Cabecera:** barra a todo el ancho pegada arriba, con el logo a 60 px (48 px en celular), a pedido del cliente.
 - **Modo claro y oscuro:** la página sigue al dispositivo hasta que la persona elige con el botón de sol o luna; la elección se recuerda en ese navegador.
 - **Portada:** la clase en vivo es una ilustración hecha con HTML y CSS. Las iniciales de los alumnos y los mensajes del chat son decorativos, no testimonios.
 - No se agregan testimonios ni cifras: hay que pedirlos al cliente con permiso de los alumnos.
