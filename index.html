@@ -153,6 +153,25 @@ nav .btn{min-height:46px;padding:0 22px;font-size:16px;box-shadow:none}
 .meta svg{width:18px;height:18px;color:var(--naranja)}
 .course .btn{min-height:50px;width:100%}
 
+/* Ficha del curso */
+.ficha{width:min(720px,calc(100vw - 24px));max-height:min(88vh,860px);padding:0;border:0;border-radius:var(--r-lg);background:var(--card);color:var(--ink);box-shadow:var(--shadow);overflow:auto}
+.ficha::backdrop{background:rgba(0,0,0,.6)}
+.ficha-cab{position:sticky;top:0;z-index:1;display:flex;gap:16px;justify-content:space-between;align-items:flex-start;padding:24px 24px 14px;background:var(--card)}
+.ficha-cab h3{font-size:clamp(24px,4vw,32px)}
+.ficha-cab button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface);color:var(--ink);font:400 26px/1 Figtree,sans-serif;cursor:pointer}
+.ficha-cuerpo{padding:0 24px 24px}
+.ficha .filters{justify-content:flex-start;margin:0 0 20px}
+.ficha ol{margin:0;padding-left:24px;display:grid;gap:12px}
+.ficha li span,.horario p{color:var(--soft)}
+.ficha .pre{white-space:pre-line}
+.horario{padding:18px;border-radius:var(--r-md);background:var(--surface)}
+.horario+.horario{margin-top:12px}
+.horario p{margin:4px 0 0;font-size:16px}
+.horario .fila{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.horario .precio{font-size:20px;font-weight:700}
+.horario .btn{min-height:46px;padding:0 20px;font-size:16px}
+.horario details{margin-top:12px}
+
 /* Cómo funciona */
 .steps-sec{background:var(--turquesa-suave)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none;counter-reset:s}
@@ -197,6 +216,9 @@ summary:hover{background:var(--line)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:22px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
 details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.horario details{display:block;margin:12px 0 0}
+.horario summary{display:inline-block;max-width:none;margin-bottom:12px;padding:10px 40px 10px 18px;border-radius:999px;background:var(--card);font-size:16px}
+.horario summary::after{right:18px}
 details .ans{justify-self:start;display:flex;gap:10px;align-items:flex-end;max-width:min(600px,96%);margin:12px 0 4px}
 details .ans svg{width:34px;height:34px;flex:none}
 details .ans p{margin:0;background:var(--naranja);color:#111;border-radius:26px 26px 26px 8px;padding:14px 20px}
@@ -305,7 +327,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filtrar cursos"></div>
     <div class="grid" id="grid" aria-live="polite"></div>
-    <p class="note">Cursos, duraciones y fechas de ejemplo: reemplázalos por la oferta real de PotenciaTe.</p>
+    <p class="note" id="nota-cursos">Cursos, duraciones y fechas de ejemplo: reemplázalos por la oferta real de PotenciaTe.</p>
   </div>
 </section>
 
@@ -401,6 +423,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
 </section>
 </main>
 
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo"></dialog>
+
 <footer>
   <div class="wrap">
     <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg>PotenciaTe</a>
@@ -423,7 +447,8 @@ const CATS = {
   'Edición': {bg:'var(--edicion)', ink:'#FF9A1F',
     icon:'<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>'}
 };
-const COURSES = [
+// Cursos de ejemplo: se ven solo mientras el panel no tenga cursos publicados o no responda
+let COURSES = [
   {t:'ChatGPT para tu trabajo', d:'Escribe mejores instrucciones y ahorra horas en correos, informes y tareas de todos los días.', c:'Inteligencia artificial', h:'8 horas'},
   {t:'Imágenes y video con IA', d:'Crea piezas visuales con herramientas de inteligencia artificial y aprende a usarlas con criterio.', c:'Inteligencia artificial', h:'10 horas'},
   {t:'Canva desde cero', d:'Piezas profesionales para redes y presentaciones sin experiencia previa en diseño.', c:'Diseño', h:'8 horas'},
@@ -440,7 +465,9 @@ const FAQS = [
   ['¿Hacen talleres para empresas?', 'Sí, preparamos programas virtuales a medida para equipos.']
 ];
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const cats = ['Todos', ...new Set(COURSES.map(c => c.c))];
+let cats = ['Todos', ...new Set(COURSES.map(c => c.c))];
+// Las fechas llegan como 2027-01-11; en UTC para que no cambien según el país de quien mira
+const fecha = f => new Intl.DateTimeFormat('es-PE', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}).format(new Date(`${f}T00:00:00Z`));
 const grid = document.getElementById('grid');
 const filters = document.getElementById('filters');
 let cur = 'Todos';
@@ -454,8 +481,8 @@ function renderCourses(){
       <div class="body">
         <h3>${esc(c.t)}</h3>
         <p>${esc(c.d)}</p>
-        <div class="meta"><span><svg aria-hidden="true"><use href="#i-clock"/></svg>${esc(c.h)}</span><span><svg aria-hidden="true"><use href="#i-live"/></svg>En vivo</span></div>
-        <a class="btn btn-tinta" href="#contacto" data-course="${esc(c.t)}">Quiero información</a>
+        <div class="meta"><span><svg aria-hidden="true"><use href="#i-clock"/></svg>${esc(c.h)}</span><span><svg aria-hidden="true"><use href="#i-live"/></svg>${c.inicios?.length ? `Inicia ${fecha(c.inicios[0].fechaInicio)}` : 'En vivo'}</span></div>
+        ${c.id ? `<button type="button" class="btn btn-tinta" data-ficha="${esc(c.id)}">Ver horarios y temario</button>` : `<a class="btn btn-tinta" href="#contacto" data-course="${esc(c.t)}">Quiero información</a>`}
       </div>
     </article>`;
   }).join('');
@@ -469,11 +496,69 @@ filters.addEventListener('click', e => {
 });
 grid.addEventListener('click', e => {
   const a = e.target.closest('a[data-course]'); if (a) document.getElementById('f-course').value = a.dataset.course;
+  const b = e.target.closest('button[data-ficha]'); if (b) abrirFicha(b.dataset.ficha);
 });
 renderFilters(); renderCourses();
 
 document.getElementById('faqs').innerHTML = FAQS.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><p>${esc(a)}</p></div></details>`).join('');
-document.getElementById('f-course').innerHTML = COURSES.map(c => `<option>${esc(c.t)}</option>`).join('') + '<option>Otro / no estoy seguro</option>';
+function renderOpciones(){
+  const s = document.getElementById('f-course'), antes = s.value;
+  s.innerHTML = COURSES.map(c => `<option>${esc(c.t)}</option>`).join('') + '<option>Otro / no estoy seguro</option>';
+  if ([...s.options].some(o => o.value === antes)) s.value = antes;
+}
+renderOpciones();
+
+// Ficha de un curso: horarios por un lado, descripción y temario por otro
+const ficha = document.getElementById('ficha');
+let abierto = null, seccion = 'horarios';
+const sesiones = l => `<ol>${l.map(s => `<li>${s.fecha ? `<span>${esc(fecha(s.fecha))} · ${esc(s.horaInicio)} a ${esc(s.horaFin)}</span><br>` : ''}<strong>${esc(s.titulo || 'Sesión en vivo')}</strong>${s.descripcion ? `<br><span class="pre">${esc(s.descripcion)}</span>` : ''}</li>`).join('')}</ol>`;
+function pintarFicha(){
+  const c = abierto;
+  const horarios = c.inicios.map((i, n) => `
+    <div class="horario">
+      <div class="fila"><div><strong>Inicia ${esc(fecha(i.fechaInicio))}</strong><p>${esc(i.horario)}</p>${i.profesores.length ? `<p>Con ${esc(i.profesores.join(', '))}</p>` : ''}</div><span class="precio">S/ ${i.precioSoles.toFixed(2)}</span></div>
+      ${i.clases.length ? `<details><summary>Ver las ${i.clases.length} clases</summary>${sesiones(i.clases)}</details>` : ''}
+      <p><a class="btn btn-naranja" href="#contacto" data-inicio="${n}">Quiero este horario</a></p>
+    </div>`).join('') || '<p>Aún no hay fechas publicadas. Escríbenos y te avisamos de la próxima.</p><p><a class="btn btn-naranja" href="#contacto" data-inicio="">Avísenme</a></p>';
+  const descripcion = `<p class="pre">${esc(c.d)}</p>${c.temario.length ? `<h3>Temario</h3><br>${sesiones(c.temario)}` : ''}`;
+  ficha.innerHTML = `
+    <div class="ficha-cab"><h3 id="ficha-titulo">${esc(c.t)}</h3><button type="button" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="ficha-cuerpo">
+      <div class="filters" role="group" aria-label="Secciones del curso">
+        <button type="button" data-seccion="horarios" aria-pressed="${seccion === 'horarios'}">Horarios</button>
+        <button type="button" data-seccion="descripcion" aria-pressed="${seccion === 'descripcion'}">Descripción</button>
+      </div>
+      ${seccion === 'horarios' ? horarios : descripcion}
+    </div>`;
+}
+function abrirFicha(id){
+  abierto = COURSES.find(c => c.id === id); if (!abierto) return;
+  seccion = 'horarios'; pintarFicha(); ficha.showModal();
+}
+ficha.addEventListener('click', e => {
+  if (e.target === ficha || e.target.closest('[data-cerrar]')) return ficha.close();
+  const s = e.target.closest('[data-seccion]');
+  if (s) { seccion = s.dataset.seccion; pintarFicha(); ficha.querySelector(`[data-seccion=${seccion}]`).focus(); return; }
+  const a = e.target.closest('a[data-inicio]');
+  if (a) {
+    const i = abierto.inicios[a.dataset.inicio];
+    document.getElementById('f-course').value = abierto.t;
+    document.getElementById('f-msg').value = i ? `Horario: ${i.horario}, inicia ${fecha(i.fechaInicio)}` : 'Avísenme de la próxima fecha.';
+    ficha.close();
+  }
+});
+
+// Cursos reales, desde el panel. Si no responde, se quedan los de ejemplo
+const PANEL = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:8787' : 'https://potenciate-plataforma.jesusmicaza.workers.dev';
+const NOMBRES = {ia:'Inteligencia artificial', diseno:'Diseño', edicion:'Edición'};
+fetch(`${PANEL}/publico/cursos`).then(r => r.ok ? r.json() : []).then(lista => {
+  if (!Array.isArray(lista) || !lista.length) return;
+  COURSES = lista.map(c => ({id:c.id, t:c.nombre, d:c.descripcion, c:NOMBRES[c.categoria] || c.categoria, h:`${c.horas} horas`, temario:c.temario, inicios:[...c.inicios].sort((a, b) => a.fechaInicio.localeCompare(b.fechaInicio))}));
+  cats = ['Todos', ...new Set(COURSES.map(c => c.c))]; cur = 'Todos';
+  document.getElementById('nota-cursos').hidden = true;
+  renderFilters(); renderCourses(); renderOpciones();
+}).catch(() => {});
+
 // Modo claro u oscuro: sigue al dispositivo hasta que la persona elige
 const botonTema = document.getElementById('tema');
 const sistemaOscuro = matchMedia('(prefers-color-scheme: dark)');
