@@ -185,9 +185,19 @@ nav .btn{min-height:46px;padding:0 22px;font-size:16px;box-shadow:none}
 .ficha-cab h3{font-size:clamp(24px,4vw,32px)}
 .ficha-cab button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface);color:var(--ink);font:400 26px/1 Figtree,sans-serif;cursor:pointer}
 .ficha-cuerpo{padding:0 24px 24px}
-.ficha .filters{justify-content:flex-start;margin:0 0 20px}
-.ficha ol{margin:0;padding-left:24px;display:grid;gap:12px}
-.ficha li span,.horario p{color:var(--soft)}
+.ficha h4{margin:28px 0 14px;font:700 20px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.ficha-desc{margin:0 0 10px;max-width:62ch}
+.ficha-datos{margin:0;color:var(--soft);font-size:15px}
+/* El temario es una secuencia: cada sesión con su número */
+.temario{list-style:none;margin:0;padding:0;counter-reset:t;display:grid}
+.temario li{counter-increment:t;position:relative;padding:0 0 18px 50px}
+.temario li::before{content:counter(t);position:absolute;left:0;top:-3px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--naranja-suave);color:var(--ink);font:800 15px/1 "Bricolage Grotesque",sans-serif}
+.temario li:not(:last-child)::after{content:"";position:absolute;left:15px;top:33px;bottom:2px;border-left:2px solid var(--line)}
+.temario strong{display:block;font-size:17px}
+.temario p{margin:4px 0 0;color:var(--soft);font-size:16px;max-width:60ch}
+.fechas{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px}
+.fechas span{display:block;color:var(--soft);font-size:14px}
+.horario p{color:var(--soft)}
 .ficha .pre{white-space:pre-line}
 .horario{padding:18px;border-radius:var(--r-md);background:var(--surface)}
 .horario+.horario{margin-top:12px}
@@ -560,7 +570,7 @@ function renderCourses(){
         <p>${esc(c.d)}</p>
         <div class="meta"><span><svg aria-hidden="true"><use href="#i-clock"/></svg>${esc(c.h)}</span><span><svg aria-hidden="true"><use href="#i-live"/></svg>${c.inicios?.length ? `Inicia ${fecha(c.inicios[0].fechaInicio)}` : 'En vivo'}</span></div>
         ${c.inicios?.length ? `<p class="precio-card">${precio(c.inicios[0])}</p>` : ''}
-        ${c.id ? `<button type="button" class="btn btn-tinta" data-ficha="${esc(c.id)}">Ver horarios y temario</button>` : `<a class="btn btn-tinta" href="#contacto" data-course="${esc(c.t)}">Quiero información</a>`}
+        ${c.id ? `<button type="button" class="btn btn-tinta" data-ficha="${esc(c.id)}">Ver temario y horarios</button>` : `<a class="btn btn-tinta" href="#contacto" data-course="${esc(c.t)}">Quiero información</a>`}
       </div>
     </article>`;
   }).join('');
@@ -586,37 +596,36 @@ function renderOpciones(){
 }
 renderOpciones();
 
-// Ficha de un curso: horarios por un lado, descripción y temario por otro
+// Ficha del taller: qué es, qué se ve en cada sesión y en qué horarios
 const ficha = document.getElementById('ficha');
-let abierto = null, seccion = 'horarios';
-const sesiones = l => `<ol>${l.map(s => `<li>${s.fecha ? `<span>${esc(fecha(s.fecha))} · ${esc(s.horaInicio)} a ${esc(s.horaFin)}</span><br>` : ''}<strong>${esc(s.titulo || 'Sesión en vivo')}</strong>${s.descripcion ? `<br><span class="pre">${esc(s.descripcion)}</span>` : ''}</li>`).join('')}</ol>`;
+let abierto = null;
+// El temario del taller; si aún no tiene, el del primer grupo
+const temarioDe = c => c.temario?.length ? c.temario : (c.inicios?.[0]?.clases ?? []);
+const fechasDe = l => `<ol class="fechas">${l.map(s => `<li><span>${esc(fecha(s.fecha))}, ${esc(s.horaInicio)} a ${esc(s.horaFin)}</span>${esc(s.titulo || 'Sesión en vivo')}</li>`).join('')}</ol>`;
 function pintarFicha(){
-  const c = abierto;
+  const c = abierto, temario = temarioDe(c);
   const horarios = c.inicios.map((i, n) => `
     <div class="horario">
       <div class="fila"><div><strong>Inicia ${esc(fecha(i.fechaInicio))}</strong><p>${esc(i.horario)}</p>${i.profesores.length ? `<p>Con ${esc(i.profesores.join(', '))}</p>` : ''}</div><span class="precio">${i.completo ? 'Completo' : precio(i)}</span></div>
-      ${i.clases.length ? `<details><summary>Ver las ${i.clases.length} clases</summary>${sesiones(i.clases)}</details>` : ''}
+      ${i.clases.length ? `<details><summary>Ver fechas de las ${i.clases.length} clases</summary>${fechasDe(i.clases)}</details>` : ''}
       <p><a class="btn btn-naranja" href="#contacto" data-inicio="${n}">${i.completo ? 'Avísenme si se libera un cupo' : 'Quiero este horario'}</a></p>
     </div>`).join('') || '<p>Aún no hay fechas publicadas. Escríbenos y te avisamos de la próxima.</p><p><a class="btn btn-naranja" href="#contacto" data-inicio="">Avísenme</a></p>';
-  const descripcion = `<p class="pre">${esc(c.d)}</p>${c.temario.length ? `<h3>Temario</h3><br>${sesiones(c.temario)}` : ''}`;
   ficha.innerHTML = `
     <div class="ficha-cab"><h3 id="ficha-titulo">${esc(c.t)}</h3><button type="button" data-cerrar aria-label="Cerrar">×</button></div>
     <div class="ficha-cuerpo">
-      <div class="filters" role="group" aria-label="Secciones del taller">
-        <button type="button" data-seccion="horarios" aria-pressed="${seccion === 'horarios'}">Horarios</button>
-        <button type="button" data-seccion="descripcion" aria-pressed="${seccion === 'descripcion'}">Descripción</button>
-      </div>
-      ${seccion === 'horarios' ? horarios : descripcion}
+      <p class="pre ficha-desc">${esc(c.d)}</p>
+      <p class="ficha-datos">${esc(c.h)}${temario.length ? `, ${temario.length} ${temario.length === 1 ? 'sesión' : 'sesiones'} en vivo` : ', en vivo'}</p>
+      ${temario.length ? `<h4>Sesión por sesión</h4><ol class="temario">${temario.map(t => `<li><strong>${esc(t.titulo || 'Sesión en vivo')}</strong>${t.descripcion ? `<p class="pre">${esc(t.descripcion)}</p>` : ''}</li>`).join('')}</ol>` : ''}
+      <h4>Horarios y precio</h4>
+      ${horarios}
     </div>`;
 }
 function abrirFicha(id){
   abierto = COURSES.find(c => c.id === id); if (!abierto) return;
-  seccion = 'horarios'; pintarFicha(); ficha.showModal();
+  pintarFicha(); ficha.showModal(); ficha.scrollTop = 0;
 }
 ficha.addEventListener('click', e => {
   if (e.target === ficha || e.target.closest('[data-cerrar]')) return ficha.close();
-  const s = e.target.closest('[data-seccion]');
-  if (s) { seccion = s.dataset.seccion; pintarFicha(); ficha.querySelector(`[data-seccion=${seccion}]`).focus(); return; }
   const a = e.target.closest('a[data-inicio]');
   if (a) {
     const i = abierto.inicios[a.dataset.inicio];
