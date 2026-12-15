@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo.png">
+<script>/* Antes de pintar, para que no parpadee */try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* Tokens: ver DISENO.md */
 :root{color-scheme:light dark;
@@ -60,10 +62,14 @@ a{color:inherit}
 header{position:sticky;top:12px;z-index:20;padding:0 max(2vw,10px);margin-top:12px}
 nav{display:flex;align-items:center;gap:22px;max-width:1240px;margin:0 auto;padding:8px 8px 8px 16px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
 .links{display:flex;gap:4px;margin-left:auto}
-.links a{text-decoration:none;font-weight:500;color:var(--soft);padding:10px 14px;border-radius:999px}
+.links a{text-decoration:none;font-weight:500;color:var(--soft);padding:10px 14px;border-radius:999px;white-space:nowrap}
 .links a:hover{color:var(--ink);background:var(--surface)}
 nav .btn{min-height:46px;padding:0 22px;font-size:16px;box-shadow:none}
-@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
+.tema{display:grid;place-items:center;flex:none;width:46px;height:46px;margin-right:-10px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
+.tema:hover{background:var(--surface)}
+.tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1080px){.links{display:none}.tema{margin-left:auto}}
+@media(max-width:420px){nav{gap:16px}nav .logo{font-size:19px;gap:8px}nav .btn{padding:0 16px}}
 
 /* Portada */
 .hero{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
@@ -227,8 +233,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="g-bolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A1F"/><stop offset="1" stop-color="#F2541B"/></linearGradient>
-    <symbol id="mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#111"/><path d="M58 14 30 56h17l-8 31 31-45H53z" fill="url(#g-bolt)"/></symbol>
+    <symbol id="mark" viewBox="0 0 100 100"><image href="logo.png" width="100" height="100"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
     <symbol id="i-live" viewBox="0 0 24 24"><rect x="2.5" y="5" width="14" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 10.5 21.5 7.5v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5 15.5 12 10 15.5z" fill="currentColor"/></symbol>
@@ -249,6 +254,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
       <a href="#empresas">Empresas</a>
       <a href="#faq">Preguntas</a>
     </div>
+    <button class="tema" type="button" id="tema"></button>
     <a class="btn btn-naranja" href="#contacto">Inscríbete</a>
   </nav>
 </header>
@@ -466,6 +472,24 @@ renderFilters(); renderCourses();
 
 document.getElementById('faqs').innerHTML = FAQS.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><p>${esc(a)}</p></div></details>`).join('');
 document.getElementById('f-course').innerHTML = COURSES.map(c => `<option>${esc(c.t)}</option>`).join('') + '<option>Otro / no estoy seguro</option>';
+// Modo claro u oscuro: sigue al dispositivo hasta que la persona elige
+const botonTema = document.getElementById('tema');
+const sistemaOscuro = matchMedia('(prefers-color-scheme: dark)');
+const esOscuro = () => (document.documentElement.dataset.theme || (sistemaOscuro.matches ? 'dark' : 'light')) === 'dark';
+function pintarTema(){
+  botonTema.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${esOscuro() ? '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>' : '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'}</svg>`;
+  botonTema.title = esOscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+  botonTema.setAttribute('aria-label', botonTema.title);
+}
+botonTema.addEventListener('click', () => {
+  const tema = esOscuro() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = tema;
+  try { localStorage.setItem('tema', tema); } catch {}
+  pintarTema();
+});
+sistemaOscuro.addEventListener('change', pintarTema);
+pintarTema();
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Curvas de nivel de la marca dentro de las formas naranjas
