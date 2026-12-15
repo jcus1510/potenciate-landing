@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PotenciaTe Academy | Cursos 100% virtuales en vivo</title>
-<meta name="description" content="PotenciaTe Academy: cursos 100% virtuales y en vivo de inteligencia artificial, diseño y edición. Aprende haciendo desde donde estés, con grabaciones y certificado.">
+<title>PotenciaTe Academy | Talleres 100% virtuales en vivo</title>
+<meta name="description" content="PotenciaTe Academy: talleres 100% virtuales y en vivo de inteligencia artificial, diseño y edición. Aprende haciendo desde donde estés, con grabaciones y certificado.">
 <meta name="theme-color" content="#FF9A1F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -324,7 +324,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
   <nav aria-label="Principal">
     <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg>PotenciaTe</a>
     <div class="links">
-      <a href="#cursos">Cursos</a>
+      <a href="#cursos">Talleres</a>
       <a href="#como">Cómo funciona</a>
       <a href="#clases">Las clases</a>
       <a href="#empresas">Empresas</a>
@@ -340,11 +340,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
 <section class="sec hero" id="inicio">
   <div class="wrap">
     <div>
-      <span class="badge"><i aria-hidden="true"></i>Cursos 100% virtuales y en vivo</span>
+      <span class="badge"><i aria-hidden="true"></i>Talleres 100% virtuales y en vivo</span>
       <h1>Aprende haciendo, desde donde estés</h1>
       <p class="lead">Talleres prácticos de inteligencia artificial, diseño y edición para crecer en tu carrera. Clases en vivo con profesores que trabajan en lo que enseñan, grupos pequeños y un certificado al terminar.</p>
       <div class="cta">
-        <a class="btn btn-naranja" href="#cursos">Ver cursos</a>
+        <a class="btn btn-naranja" href="#cursos">Ver talleres</a>
         <a class="btn btn-suave" href="#contacto">Hablar con un asesor</a>
       </div>
       <ul class="perks">
@@ -375,12 +375,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
 <section class="sec" id="cursos">
   <div class="wrap">
     <div class="head-l">
-      <h2>Cursos y talleres</h2>
+      <h2>Talleres</h2>
       <p class="lead">Elige un tema y empieza en la próxima fecha. Todos combinan teoría breve con mucha práctica guiada, en vivo.</p>
     </div>
-    <div class="filters filters-l" id="filters" role="group" aria-label="Filtrar cursos"></div>
+    <div class="filters filters-l" id="filters" role="group" aria-label="Filtrar talleres"></div>
     <div class="grid" id="grid" aria-live="polite"></div>
-    <p class="note" id="nota-cursos">Cursos, duraciones y fechas de ejemplo: reemplázalos por la oferta real de PotenciaTe.</p>
+    <p class="note" id="nota-cursos">Talleres, duraciones y fechas de ejemplo: reemplázalos por la oferta real de PotenciaTe.</p>
   </div>
 </section>
 
@@ -401,7 +401,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
 
 <section class="sec aula-sec" id="clases">
   <div class="wrap">
-    <div class="intranet" role="img" aria-label="Ejemplo de la intranet del alumno: la lista de sesiones del curso, la grabación de la clase con el nombre del alumno encima, el material y el avance">
+    <div class="intranet" role="img" aria-label="Ejemplo de la intranet del alumno: la lista de sesiones del taller, la grabación de la clase con el nombre del alumno encima, el material y el avance">
       <ol aria-hidden="true">
         <li class="hecha"><b>✓</b><span>Introducción</span></li>
         <li class="hecha"><b>✓</b><span>Color</span></li>
@@ -473,7 +473,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
     <form id="form">
       <h3>Pide información</h3>
       <label for="f-name">Nombre<input id="f-name" name="name" required autocomplete="name"></label>
-      <label for="f-course">Curso de interés<select id="f-course" name="course"></select></label>
+      <label for="f-course">Taller de interés<select id="f-course" name="course"></select></label>
       <label for="f-mode">Es para<select id="f-mode" name="mode"><option>Mí</option><option>Mi empresa o equipo</option></select></label>
       <label for="f-msg">Mensaje (opcional)<textarea id="f-msg" name="msg"></textarea></label>
       <button class="btn" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
@@ -521,7 +521,7 @@ let COURSES = [
   {t:'Contenido para TikTok y Reels', d:'Del guion a la publicación: graba con el celular, edita y mide qué funciona.', c:'Edición', h:'12 horas'}
 ];
 const FAQS = [
-  ['¿Las clases son presenciales?', 'No. Todos nuestros cursos son 100% virtuales y en vivo; solo necesitas conexión a internet.'],
+  ['¿Las clases son presenciales?', 'No. Todos nuestros talleres son 100% virtuales y en vivo; solo necesitas conexión a internet.'],
   ['¿Necesito experiencia previa?', 'No. Cada taller indica su nivel; la mayoría empieza desde lo básico.'],
   ['¿Entregan certificado?', 'Sí, al completar el taller recibes un certificado de participación de PotenciaTe.'],
   ['¿Qué pasa si falto a una clase?', 'Las sesiones quedan grabadas para que puedas ponerte al día.'],
@@ -591,7 +591,7 @@ function pintarFicha(){
   ficha.innerHTML = `
     <div class="ficha-cab"><h3 id="ficha-titulo">${esc(c.t)}</h3><button type="button" data-cerrar aria-label="Cerrar">×</button></div>
     <div class="ficha-cuerpo">
-      <div class="filters" role="group" aria-label="Secciones del curso">
+      <div class="filters" role="group" aria-label="Secciones del taller">
         <button type="button" data-seccion="horarios" aria-pressed="${seccion === 'horarios'}">Horarios</button>
         <button type="button" data-seccion="descripcion" aria-pressed="${seccion === 'descripcion'}">Descripción</button>
       </div>
@@ -672,7 +672,7 @@ document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
   const para = f.mode.value === 'Mí' ? '' : ' para mi empresa o equipo';
-  let txt = `Hola PotenciaTe, soy ${f.name.value.trim()}. Me interesa el curso "${f.course.value}"${para}.`;
+  let txt = `Hola PotenciaTe, soy ${f.name.value.trim()}. Me interesa el taller "${f.course.value}"${para}.`;
   if (f.msg.value.trim()) txt += ' ' + f.msg.value.trim();
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
 });
