@@ -105,7 +105,7 @@ Alineación: todo a la izquierda, con una retícula de 12 columnas y máximo 120
 ## 7. Decisiones de contenido
 
 - **Cursos de ejemplo** alineados con lo que enseña la marca (IA, diseño, edición). Siguen marcados como ejemplo hasta tener la oferta real.
-- **Contacto:** se mantienen el WhatsApp `51955555555` y el correo `informes@potenciate.example` como datos de ejemplo. Las redes muestran el WhatsApp real (+51 953 873 357) y el correo real; se reemplazan solo cuando el cliente lo apruebe.
+- **Contacto:** WhatsApp +51 953 873 357 y correo potenciate275@gmail.com, tomados de sus redes y aprobados por el cliente el 14 de diciembre de 2026. Se enlazan Instagram, TikTok y Facebook.
 - **Logo:** se dibuja una versión simple en SVG (disco negro con rayo). Conviene reemplazarla por el archivo original del logo.
 - **Se quitó «Más elegida»** en la modalidad virtual: es una afirmación sin datos que la respalden.
 - No se agregan testimonios ni cifras: las redes tienen una sección de testimonios, pero hay que pedirlos al cliente con permiso de los alumnos.
