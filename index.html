@@ -66,11 +66,14 @@ nav .logo svg{width:60px;height:60px}
 .links{display:flex;gap:4px;margin-left:auto}
 .links a{text-decoration:none;font-weight:500;color:var(--soft);padding:10px 14px;border-radius:999px;white-space:nowrap}
 .links a:hover{color:var(--ink);background:var(--surface)}
+nav .entrar{display:inline-flex;align-items:center;min-height:46px;font-weight:600;text-decoration:none;white-space:nowrap}
+nav .entrar:hover{text-decoration:underline;text-underline-offset:5px}
 nav .btn{min-height:46px;padding:0 22px;font-size:16px;box-shadow:none}
 .tema{display:grid;place-items:center;flex:none;width:46px;height:46px;margin-right:-10px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
 .tema:hover{background:var(--surface)}
 .tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1080px){.links{display:none}.tema{margin-left:auto}}
+@media(max-width:600px){nav .btn{display:none}}
 @media(max-width:420px){nav{gap:16px;padding:10px 0}nav .logo{font-size:19px;gap:9px}nav .logo svg{width:48px;height:48px}nav .btn{padding:0 15px}}
 
 /* Portada */
@@ -279,6 +282,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-bet
       <a href="#faq">Preguntas</a>
     </div>
     <button class="tema" type="button" id="tema"></button>
+    <a class="entrar" id="entrar" href="https://potenciate-plataforma.jesusmicaza.workers.dev/">Iniciar sesión</a>
     <a class="btn btn-naranja" href="#contacto">Inscríbete</a>
   </nav>
 </header>
@@ -516,9 +520,9 @@ function pintarFicha(){
   const c = abierto;
   const horarios = c.inicios.map((i, n) => `
     <div class="horario">
-      <div class="fila"><div><strong>Inicia ${esc(fecha(i.fechaInicio))}</strong><p>${esc(i.horario)}</p>${i.profesores.length ? `<p>Con ${esc(i.profesores.join(', '))}</p>` : ''}</div><span class="precio">S/ ${i.precioSoles.toFixed(2)}</span></div>
+      <div class="fila"><div><strong>Inicia ${esc(fecha(i.fechaInicio))}</strong><p>${esc(i.horario)}</p>${i.profesores.length ? `<p>Con ${esc(i.profesores.join(', '))}</p>` : ''}</div><span class="precio">${i.completo ? 'Completo' : `S/ ${i.precioSoles.toFixed(2)}`}</span></div>
       ${i.clases.length ? `<details><summary>Ver las ${i.clases.length} clases</summary>${sesiones(i.clases)}</details>` : ''}
-      <p><a class="btn btn-naranja" href="#contacto" data-inicio="${n}">Quiero este horario</a></p>
+      <p><a class="btn btn-naranja" href="#contacto" data-inicio="${n}">${i.completo ? 'Avísenme si se libera un cupo' : 'Quiero este horario'}</a></p>
     </div>`).join('') || '<p>Aún no hay fechas publicadas. Escríbenos y te avisamos de la próxima.</p><p><a class="btn btn-naranja" href="#contacto" data-inicio="">Avísenme</a></p>';
   const descripcion = `<p class="pre">${esc(c.d)}</p>${c.temario.length ? `<h3>Temario</h3><br>${sesiones(c.temario)}` : ''}`;
   ficha.innerHTML = `
@@ -543,13 +547,14 @@ ficha.addEventListener('click', e => {
   if (a) {
     const i = abierto.inicios[a.dataset.inicio];
     document.getElementById('f-course').value = abierto.t;
-    document.getElementById('f-msg').value = i ? `Horario: ${i.horario}, inicia ${fecha(i.fechaInicio)}` : 'Avísenme de la próxima fecha.';
+    document.getElementById('f-msg').value = i ? `${i.completo ? 'Avísenme si se libera un cupo. ' : ''}Horario: ${i.horario}, inicia ${fecha(i.fechaInicio)}` : 'Avísenme de la próxima fecha.';
     ficha.close();
   }
 });
 
 // Cursos reales, desde el panel. Si no responde, se quedan los de ejemplo
 const PANEL = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:8787' : 'https://potenciate-plataforma.jesusmicaza.workers.dev';
+document.getElementById('entrar').href = `${PANEL}/`;
 const NOMBRES = {ia:'Inteligencia artificial', diseno:'Diseño', edicion:'Edición'};
 fetch(`${PANEL}/publico/cursos`).then(r => r.ok ? r.json() : []).then(lista => {
   if (!Array.isArray(lista) || !lista.length) return;
