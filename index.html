@@ -7,135 +7,167 @@
 <meta name="description" content="Potenciate: talleres prácticos en Perú, presenciales y virtuales, con certificado. Aprende haciendo con profesores que trabajan en lo que enseñan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+/* Tokens
+   Cartel  #1a2a9c  azul profundo del cartel (portada, contacto)
+   Marca   #1f45e0  azul Potenciate (botones y enlaces en claro)
+   Sol     #ffd60a  amarillo chicha
+   Fucsia  #ff4f9a  rosado chicha
+   Lima    #3ee8a0  verde chicha
+   Tinta   #171a3d  texto en claro / fondo en oscuro (índigo, no negro) */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b0f24);
---ink:light-dark(#10121a,#eef0fa);
---soft:light-dark(#4a4f63,#b6bbd3);
---line:light-dark(#e3e6f0,#252b4d);
---card:light-dark(#f4f6ff,#141a38);
---blue:#1f45e0;--blue2:#1636b8;--deep:light-dark(#0e1f6e,#060a1c);
---sun:#ffcf33;--coral:#ff5a3c}
+--paper:light-dark(#fbfbfe,#14173a);
+--ink:light-dark(#171a3d,#eceefb);
+--soft:light-dark(#4b4f6e,#b3b8d8);
+--rule:light-dark(#dcdff0,#2c3166);
+--well:light-dark(#f0f2fb,#1b1f4a);
+--link:light-dark(#1f45e0,#ffd60a);
+--cartel:#1a2a9c;--marca:#1f45e0;--sol:#ffd60a;--fucsia:#ff4f9a;--lima:#3ee8a0;--noche:#0f1236;
+--display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+--text:Figtree,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-img,svg{max-width:100%}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(34px,5vw,54px);font-weight:800}
-h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:14px}
-h3{font-size:19px;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:900;line-height:.95;letter-spacing:.005em}
+h2{font-size:clamp(44px,6.4vw,84px);text-transform:uppercase;margin-bottom:18px}
+h3{font-size:clamp(26px,2.6vw,32px);font-weight:700;line-height:1}
 p{margin:0 0 12px}
 a{color:inherit}
-.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:18px;color:var(--soft);max-width:62ch}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.sun{background:var(--sun);color:#10121a}
-.ghost{border-color:currentColor;color:inherit;background:transparent}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px,env(safe-area-inset-right,0px)) clamp(56px,8vw,112px) max(5vw,18px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft);max-width:56ch}
+.note{font-size:14px;color:var(--soft);margin-top:20px}
 
-/* nav */
-header{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff}
-nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px)}
-.logo{font:800 22px Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--sun);color:var(--blue2)}
-.links{display:flex;gap:22px;margin-left:auto}
-.links a{text-decoration:none;font-weight:500;opacity:.9}
-.links a:hover{opacity:1;text-decoration:underline}
-nav .btn{min-height:42px;padding:0 18px}
-@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:2px solid transparent;border-radius:6px;font:700 17px var(--text);text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
+.btn-sol{background:var(--sol);color:var(--noche);box-shadow:4px 4px 0 var(--fucsia)}
+.btn-sol:hover{box-shadow:6px 6px 0 var(--fucsia)}
+.btn-line{border-color:currentColor;color:inherit;background:transparent}
+.btn-line:hover{background:rgba(255,255,255,.12)}
+.btn-marca{background:var(--marca);color:#fff}
+.btn-marca:hover{background:#1636b8}
+:focus-visible{outline:3px solid var(--fucsia);outline-offset:3px}
 
-/* hero */
-.hero{background:var(--blue);color:#fff;padding-top:clamp(28px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero .lead{color:#dfe5ff;margin:18px 0 26px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:#dfe5ff;font-size:15px}
-.facts span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);margin-right:8px}
-.art{width:100%;height:auto;display:block}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* Encabezado */
+header{position:sticky;top:0;z-index:10;background:var(--cartel);color:#fff;border-bottom:4px solid var(--sol)}
+nav{display:flex;align-items:center;gap:24px;max-width:1200px;margin:0 auto;padding:10px max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 30px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.logo i{display:block;width:12px;height:30px;background:linear-gradient(var(--sol) 0 33%,var(--fucsia) 33% 66%,var(--lima) 66%)}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-weight:500;opacity:.88}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--sol)}
+nav .btn{min-height:42px;padding:0 18px;box-shadow:3px 3px 0 var(--fucsia)}
+@media(max-width:860px){.links{display:none}nav .btn{margin-left:auto}}
 
-/* cursos */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
-.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
-.course{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.course .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
-.course .ic svg{width:28px;height:28px}
-.course p{color:var(--soft);font-size:15px;flex:1}
-.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
-.meta span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.course a{font-weight:600;color:var(--blue);text-decoration:none}
-:root[data-theme=dark] .course a{color:var(--sun)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .course a{color:var(--sun)}}
-.note{font-size:13px;color:var(--soft);margin-top:18px}
+/* Portada: cartel chicha */
+.hero{background:var(--cartel);color:#fff;padding-top:clamp(36px,5vw,72px);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(54px,14.6vw,184px);line-height:.86;text-transform:uppercase;margin:0 0 clamp(28px,4vw,48px)}
+.hero h1 span{display:block;width:fit-content;padding:.14em .04em 0 0;margin-top:-.14em;background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero h1 span:nth-child(1){background-image:linear-gradient(90deg,#ffd60a,#ff9f1c)}
+.hero h1 span:nth-child(2){background-image:linear-gradient(90deg,#ff4f9a,#ff8a3d)}
+.hero h1 span:nth-child(3){background-image:linear-gradient(90deg,#3ee8a0,#ffd60a)}
+.hero h1 span:nth-child(4){background-image:linear-gradient(90deg,#ffffff,#c9d3ff)}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.hero .lead{color:#dde3ff;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.strips{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.strips li{font:900 clamp(24px,2.6vw,34px)/1 var(--display);text-transform:uppercase;color:var(--noche);padding:12px 18px;letter-spacing:.01em}
+.strips li:nth-child(1){background:var(--sol)}
+.strips li:nth-child(2){background:var(--fucsia);margin-left:clamp(0px,3vw,36px)}
+.strips li:nth-child(3){background:var(--lima);margin-left:clamp(0px,6vw,72px)}
+@media(max-width:820px){.hero-foot{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero h1 span,.strips li{animation:pegar .7s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1 span:nth-child(2){animation-delay:.08s}.hero h1 span:nth-child(3){animation-delay:.16s}.hero h1 span:nth-child(4){animation-delay:.24s}
+  .strips li:nth-child(1){animation-delay:.4s}.strips li:nth-child(2){animation-delay:.48s}.strips li:nth-child(3){animation-delay:.56s}
+  @keyframes pegar{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* pasos */
-.steps-band{background:var(--sun);color:#10121a}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
-.step{background:#fff;border-radius:20px;padding:22px;position:relative}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font:800 20px Sora,sans-serif;margin-bottom:14px}
-.step p{color:#3b3f4f;font-size:15px;margin:8px 0 0}
-.steps-band .lead{color:#3b3f4f}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* Cursos: cartelera */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.filters button{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);font:500 16px var(--text);cursor:pointer}
+.filters button:hover{background:var(--well)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.list{border-top:3px solid var(--ink)}
+.course{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr) auto;gap:8px 32px;align-items:center;padding:26px 0;border-bottom:1px solid var(--rule)}
+.course h3{display:flex;align-items:baseline;gap:12px}
+.course h3::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--cat);transform:translateY(-3px)}
+.course p{color:var(--soft);margin:8px 0 0 24px;max-width:60ch}
+.facts{display:grid;gap:2px;font-size:15px;color:var(--soft)}
+.facts b{color:var(--ink);font-weight:700}
+.course .btn{min-height:46px;padding:0 18px;font-size:16px}
+@media(max-width:760px){.course{grid-template-columns:minmax(0,1fr)}.course p,.facts,.course .btn{margin-left:24px}.facts{grid-auto-flow:column;justify-content:start;gap:4px 18px}.course .btn{justify-self:start}}
 
-/* modalidades */
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.mode{border:1.5px solid var(--line);border-radius:20px;padding:26px}
-.mode.hl{background:var(--deep);color:#fff;border-color:transparent}
-.mode.hl p,.mode.hl li{color:#cfd6ff}
-.mode ul{padding-left:18px;margin:12px 0 0;color:var(--soft)}
-.mode li{margin:4px 0}
-.mode .tag{display:inline-block;background:var(--coral);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;margin-bottom:12px}
-@media(max-width:900px){.modes{grid-template-columns:minmax(0,1fr)}}
+/* Pasos */
+.steps-band{background:var(--well)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:40px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{padding:0 28px 0 0;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:block;font:900 clamp(88px,9vw,128px)/.8 var(--display);color:var(--marca);margin-bottom:14px}
+.steps li:nth-child(2)::before{color:var(--fucsia)}
+.steps li:nth-child(3)::before{color:#e0a800}
+.steps li:nth-child(4)::before{color:#12b07a}
+.steps li::after{content:"";position:absolute;left:0;right:0;top:calc(clamp(88px,9vw,128px)*.8 + 20px);border-top:3px solid var(--ink)}
+.steps h3{padding-top:22px}
+.steps p{color:var(--soft);margin:10px 0 0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 
-/* empresas */
-.biz{background:var(--deep);color:#fff}
-.biz .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
-.biz .lead{color:#cfd6ff}
-.biz ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.biz li{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px 14px 46px;position:relative}
-.biz li::before{content:"";position:absolute;left:16px;top:18px;width:16px;height:9px;border-left:3px solid var(--sun);border-bottom:3px solid var(--sun);transform:rotate(-45deg)}
+/* Modalidades */
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:3px solid var(--ink)}
+.mode{padding:28px 28px 8px 0}
+.mode+.mode{padding-left:28px;border-left:1px solid var(--rule)}
+.mode ul{padding:0;margin:16px 0 0;list-style:none;color:var(--soft)}
+.mode li{padding:8px 0;border-bottom:1px dashed var(--rule)}
+.tag{display:inline-block;margin-left:10px;vertical-align:middle;background:var(--fucsia);color:var(--noche);font:700 14px/1 var(--text);padding:6px 9px;border-radius:4px;transform:rotate(-3deg)}
+@media(max-width:860px){.modes{grid-template-columns:minmax(0,1fr)}.mode,.mode+.mode{padding:24px 0 8px;border-left:0}.mode+.mode{border-top:1px solid var(--rule)}}
+
+/* Empresas */
+.biz{background:light-dark(var(--noche),#080a22);color:#fff}
+.biz .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.biz .lead{color:#c8cdf0;margin-bottom:28px}
+.biz ul{list-style:none;margin:0;padding:0;border-top:3px solid var(--sol)}
+.biz li{padding:18px 0 18px 40px;border-bottom:1px solid #2c3166;position:relative;font-size:18px}
+.biz li::before{content:"";position:absolute;left:4px;top:25px;width:16px;height:8px;border-left:3px solid var(--lima);border-bottom:3px solid var(--lima);transform:rotate(-45deg)}
 @media(max-width:820px){.biz .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* faq */
-.faq .wrap{max-width:860px}
-details{border-bottom:1.5px solid var(--line);padding:6px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 32px 14px 0;list-style:none;position:relative;min-height:44px}
+/* Preguntas */
+.faq .wrap{max-width:880px}
+#faqs{border-top:3px solid var(--ink);margin-top:28px}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;position:relative;padding:20px 48px 20px 0;font-weight:700;font-size:19px;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:8px;font:600 26px Sora,sans-serif;color:var(--blue)}
-details[open] summary::after{content:"–"}
-details p{color:var(--soft);padding-bottom:10px}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:14px;margin-top:-10px;border-right:3px solid var(--link);border-bottom:3px solid var(--link);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:-3px}
+details p{color:var(--soft);padding-bottom:16px;max-width:64ch}
 
-/* contacto */
-.contact{background:var(--blue);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.contact .lead{color:#dfe5ff}
-form{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
-label{font-weight:600;font-size:14px;display:grid;gap:6px}
-input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
-textarea{min-height:96px;resize:vertical}
-form .btn{justify-content:center;background:var(--blue);color:#fff}
-.direct{display:grid;gap:10px;margin-top:22px}
-.direct a{text-decoration:none;font-weight:500}
-@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+/* Contacto */
+.contact{background:var(--cartel);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.contact h2{color:var(--sol)}
+.contact .lead{color:#dde3ff}
+.direct{display:grid;gap:8px;margin-top:28px;font-size:18px}
+.direct a{text-decoration:underline;text-decoration-color:var(--sol);text-underline-offset:5px;text-decoration-thickness:2px;font-weight:500;width:fit-content}
+.contact .note{color:#c8d0ff}
+form{background:var(--paper);color:var(--ink);border-radius:8px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:10px 10px 0 var(--sol)}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:2px solid var(--rule);border-radius:6px;background:var(--well);color:var(--ink);font:400 17px var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--link)}
+textarea{min-height:100px;resize:vertical}
+form .btn{width:100%;margin-top:4px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}form{box-shadow:6px 6px 0 var(--sol)}}
 
-footer{background:var(--deep);color:#aab3e0;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
-footer .logo{color:#fff}
+footer{background:var(--noche);color:#aab1dc;font-size:15px;padding-top:40px;padding-bottom:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .logo{color:#fff;font-size:26px}
 </style>
 </head>
 <body>
 
 <header>
   <nav aria-label="Principal">
-    <a class="logo" href="#inicio"><b>P</b>Potenciate</a>
+    <a class="logo" href="#inicio"><i aria-hidden="true"></i>Potenciate</a>
     <div class="links">
       <a href="#cursos">Cursos</a>
       <a href="#como">Cómo funciona</a>
@@ -143,89 +175,28 @@ footer .logo{color:#fff}
       <a href="#empresas">Empresas</a>
       <a href="#faq">Preguntas</a>
     </div>
-    <a class="btn sun" href="#contacto">Inscríbete</a>
+    <a class="btn btn-sol" href="#contacto">Inscríbete</a>
   </nav>
 </header>
 
 <main>
 <section class="band hero" id="inicio">
   <div class="wrap">
-    <div>
-      <h1>Talleres prácticos para crecer en tu carrera</h1>
-      <p class="lead">En Potenciate aprendes haciendo: grupos pequeños, profesores que trabajan en lo que enseñan y un certificado al terminar. Presencial en Perú o en vivo por internet.</p>
-      <div class="cta">
-        <a class="btn sun" href="#cursos">Ver cursos</a>
-        <a class="btn ghost" href="#contacto">Hablar con un asesor</a>
+    <h1><span>Talleres</span> <span>prácticos</span> <span>para crecer</span> <span>en tu carrera</span></h1>
+    <div class="hero-foot">
+      <div>
+        <p class="lead">En Potenciate aprendes haciendo: grupos pequeños, profesores que trabajan en lo que enseñan y un certificado al terminar. Presencial en Perú o en vivo por internet.</p>
+        <div class="cta">
+          <a class="btn btn-sol" href="#cursos">Ver cursos</a>
+          <a class="btn btn-line" href="#contacto">Hablar con un asesor</a>
+        </div>
       </div>
-      <div class="facts"><span>Clases en vivo</span><span>Certificado</span><span>Grupos reducidos</span></div>
+      <ul class="strips">
+        <li>Clases en vivo</li>
+        <li>Certificado</li>
+        <li>Grupos reducidos</li>
+      </ul>
     </div>
-
-    <svg class="art" viewBox="0 0 600 470" role="img" aria-label="Ilustración de un taller: profesora frente a una pizarra con un gráfico de crecimiento y alumnos con laptops">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a63ff"/><stop offset="1" stop-color="#2a4ff0"/></linearGradient>
-        <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9edff"/></linearGradient>
-        <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84f"/><stop offset="1" stop-color="#f2b81e"/></linearGradient>
-        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3550"/><stop offset="1" stop-color="#151a2e"/></linearGradient>
-      </defs>
-      <!-- room -->
-      <rect x="20" y="10" width="560" height="440" rx="36" fill="url(#sky)"/>
-      <circle cx="510" cy="70" r="38" fill="#ffcf33" opacity=".9"/>
-      <rect x="20" y="360" width="560" height="90" rx="0" fill="#1a3bc4"/>
-      <path d="M20 360h560v54a36 36 0 0 1-36 36H56a36 36 0 0 1-36-36z" fill="#1a3bc4"/>
-      <!-- board -->
-      <rect x="70" y="52" width="330" height="200" rx="14" fill="#0e1f6e" opacity=".35" transform="translate(8 10)"/>
-      <rect x="70" y="52" width="330" height="200" rx="14" fill="url(#board)"/>
-      <rect x="70" y="52" width="330" height="200" rx="14" fill="none" stroke="#c9d2ff" stroke-width="3"/>
-      <g stroke="#e1e6fb" stroke-width="2"><path d="M100 210h270M100 175h270M100 140h270M100 105h270"/></g>
-      <rect x="112" y="178" width="34" height="32" rx="5" fill="#c9d2ff"/>
-      <rect x="166" y="155" width="34" height="55" rx="5" fill="#9fb0ff"/>
-      <rect x="220" y="128" width="34" height="82" rx="5" fill="#5d7bff"/>
-      <rect x="274" y="96" width="34" height="114" rx="5" fill="#1f45e0"/>
-      <path d="M112 170 C170 150 220 120 330 78" fill="none" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/>
-      <path d="M318 70l18 5-9 16" fill="none" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="215" y="252" width="40" height="10" fill="#c9d2ff"/>
-      <!-- teacher -->
-      <ellipse cx="455" cy="372" rx="58" ry="10" fill="#0e1f6e" opacity=".35"/>
-      <path d="M425 372l8-92h44l8 92h-18l-8-70-8 70z" fill="#10121a"/>
-      <path d="M418 290c0-48 18-72 37-72s37 24 37 72z" fill="#ff5a3c"/>
-      <path d="M455 218c19 0 37 24 37 72h-20c0-40-8-62-17-72z" fill="#e0452a"/>
-      <path d="M424 236l-46-30" stroke="#ff5a3c" stroke-width="16" stroke-linecap="round"/>
-      <circle cx="374" cy="203" r="9" fill="#c98a5e"/>
-      <circle cx="455" cy="190" r="26" fill="#c98a5e"/>
-      <path d="M429 186c0-20 12-30 27-30s28 10 28 30c-8-8-20-12-34-10-8 1-15 5-21 10z" fill="#1d1410"/>
-      <path d="M481 180c6 14 6 34-2 46l-6-24z" fill="#1d1410"/>
-      <!-- desk -->
-      <rect x="40" y="330" width="360" height="22" rx="8" fill="url(#desk)"/>
-      <rect x="60" y="352" width="14" height="70" fill="#d99f10"/>
-      <rect x="366" y="352" width="14" height="70" fill="#d99f10"/>
-      <!-- student 1 -->
-      <circle cx="120" cy="262" r="22" fill="#8a5a3b"/>
-      <path d="M98 258c0-18 10-26 22-26s22 8 22 26c-6-8-14-10-22-10s-16 2-22 10z" fill="#1d1410"/>
-      <path d="M84 330c0-40 16-56 36-56s36 16 36 56z" fill="#ffffff"/>
-      <path d="M120 274c20 0 36 16 36 56h-16c0-34-10-50-20-56z" fill="#dfe5ff"/>
-      <!-- laptop 1 -->
-      <path d="M150 330l12-52h70l-10 52z" fill="url(#scr)"/>
-      <path d="M170 300h40M168 312h28" stroke="#5d7bff" stroke-width="4" stroke-linecap="round"/>
-      <rect x="140" y="326" width="96" height="6" rx="3" fill="#c7cde0"/>
-      <!-- student 2 -->
-      <circle cx="300" cy="262" r="22" fill="#e0a77a"/>
-      <path d="M277 262c-2-20 8-32 23-32s25 12 23 32c-4-10-12-16-23-16s-19 6-23 16z" fill="#7a3b1e"/>
-      <path d="M264 330c0-40 16-56 36-56s36 16 36 56z" fill="#ffcf33"/>
-      <path d="M300 274c20 0 36 16 36 56h-16c0-34-10-50-20-56z" fill="#f2b81e"/>
-      <!-- notebook -->
-      <rect x="236" y="318" width="40" height="12" rx="2" fill="#ffffff" transform="rotate(-6 256 324)"/>
-      <!-- plant -->
-      <rect x="520" y="300" width="36" height="60" rx="8" fill="#ffcf33"/>
-      <path d="M538 300c-20-30-16-60 0-80 16 20 20 50 0 80z" fill="#2bbf7a"/>
-      <path d="M538 300c-30-10-42-36-36-54 22 4 34 28 36 54z" fill="#22a066"/>
-      <path d="M538 300c26-12 36-34 30-50-20 4-30 26-30 50z" fill="#22a066"/>
-      <!-- badge -->
-      <g transform="translate(470 110)">
-        <rect x="-8" y="0" width="100" height="54" rx="12" fill="#ffffff"/>
-        <text x="42" y="24" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="15" fill="#1f45e0">Certificado</text>
-        <text x="42" y="42" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4a4f63">al terminar</text>
-      </g>
-    </svg>
   </div>
 </section>
 
@@ -234,7 +205,7 @@ footer .logo{color:#fff}
     <h2>Cursos y talleres</h2>
     <p class="lead">Elige un tema y empieza en la próxima fecha. Todos los talleres combinan teoría breve con mucha práctica guiada.</p>
     <div class="filters" id="filters" role="group" aria-label="Filtrar cursos"></div>
-    <div class="grid" id="grid"></div>
+    <div class="list" id="grid" aria-live="polite"></div>
     <p class="note">Cursos, duraciones y fechas de ejemplo: reemplázalos por la oferta real de Potenciate.</p>
   </div>
 </section>
@@ -243,12 +214,12 @@ footer .logo{color:#fff}
   <div class="wrap">
     <h2>Cómo funciona</h2>
     <p class="lead">De la inscripción al certificado en cuatro pasos.</p>
-    <div class="steps">
-      <div class="step"><h3>Elige tu taller</h3><p>Revisa el temario, la modalidad y la próxima fecha de inicio.</p></div>
-      <div class="step"><h3>Reserva tu cupo</h3><p>Escríbenos por WhatsApp o deja tus datos; te confirmamos el pago y el horario.</p></div>
-      <div class="step"><h3>Aprende haciendo</h3><p>Clases en vivo con ejercicios reales y acompañamiento del profesor.</p></div>
-      <div class="step"><h3>Obtén tu certificado</h3><p>Al completar el taller recibes tu certificado de participación.</p></div>
-    </div>
+    <ol class="steps">
+      <li><h3>Elige tu taller</h3><p>Revisa el temario, la modalidad y la próxima fecha de inicio.</p></li>
+      <li><h3>Reserva tu cupo</h3><p>Escríbenos por WhatsApp o deja tus datos; te confirmamos el pago y el horario.</p></li>
+      <li><h3>Aprende haciendo</h3><p>Clases en vivo con ejercicios reales y acompañamiento del profesor.</p></li>
+      <li><h3>Obtén tu certificado</h3><p>Al completar el taller recibes tu certificado de participación.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -261,9 +232,8 @@ footer .logo{color:#fff}
         <h3>Presencial</h3>
         <ul><li>Aula equipada y grupos reducidos</li><li>Práctica directa con el profesor</li><li>Networking con otros participantes</li></ul>
       </div>
-      <div class="mode hl">
-        <span class="tag">Más elegida</span>
-        <h3>Virtual en vivo</h3>
+      <div class="mode">
+        <h3>Virtual en vivo <span class="tag">Más elegida</span></h3>
         <ul><li>Clases en tiempo real por videollamada</li><li>Grabaciones para repasar</li><li>Desde cualquier ciudad del Perú</li></ul>
       </div>
       <div class="mode">
@@ -279,7 +249,7 @@ footer .logo{color:#fff}
     <div>
       <h2>Capacitación para empresas</h2>
       <p class="lead">Diseñamos talleres para las necesidades de tu equipo: diagnóstico, programa a medida y reporte de participación al cierre.</p>
-      <a class="btn sun" href="#contacto">Solicitar propuesta</a>
+      <a class="btn btn-sol" href="#contacto">Solicitar propuesta</a>
     </div>
     <ul>
       <li>Diagnóstico inicial de las necesidades del equipo</li>
@@ -306,14 +276,14 @@ footer .logo{color:#fff}
         <a href="https://wa.me/51955555555" target="_blank" rel="noopener">WhatsApp: +51 955 555 555</a>
         <a href="mailto:informes@potenciate.example">informes@potenciate.example</a>
       </div>
-      <p class="note" style="color:#dfe5ff">Teléfono y correo de ejemplo.</p>
+      <p class="note">Teléfono y correo de ejemplo.</p>
     </div>
     <form id="form">
       <label for="f-name">Nombre<input id="f-name" name="name" required autocomplete="name"></label>
       <label for="f-course">Curso de interés<select id="f-course" name="course"></select></label>
       <label for="f-mode">Modalidad<select id="f-mode" name="mode"><option>Virtual en vivo</option><option>Presencial</option><option>In-company</option></select></label>
       <label for="f-msg">Mensaje (opcional)<textarea id="f-msg" name="msg"></textarea></label>
-      <button class="btn" type="submit">Enviar por WhatsApp</button>
+      <button class="btn btn-marca" type="submit">Enviar por WhatsApp</button>
     </form>
   </div>
 </section>
@@ -321,8 +291,8 @@ footer .logo{color:#fff}
 
 <footer class="band">
   <div class="wrap">
-    <a class="logo" href="#inicio"><b>P</b>Potenciate</a>
-    <span>Talleres y cursos prácticos · Perú</span>
+    <a class="logo" href="#inicio"><i aria-hidden="true"></i>Potenciate</a>
+    <span>Talleres y cursos prácticos en Perú</span>
     <span>© <span id="year"></span> Potenciate</span>
   </div>
 </footer>
@@ -330,21 +300,15 @@ footer .logo{color:#fff}
 <script>
 {
 const WA = '51955555555';
-const ICONS = {
-  data:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-  voice:'<path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-  mkt:'<path d="M3 11v2l13 5V6L3 11zM16 9h2a3 3 0 0 1 0 6h-2M6 13l1 6h3l-1-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/>',
-  code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-  lead:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-  art:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 3 0 4-1 3-2 3-5a9 9 0 0 0-9-7z" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="8" cy="10" r="1.5" fill="currentColor"/><circle cx="12" cy="7" r="1.5" fill="currentColor"/><circle cx="16" cy="10" r="1.5" fill="currentColor"/>'
-};
+// Color de cada categoría (punto en la cartelera)
+const CAT_COLOR = {'Tecnología':'#1f45e0', 'Habilidades blandas':'#ff4f9a', 'Negocios':'#f2b600'};
 const COURSES = [
-  {t:'Excel para el trabajo', d:'Tablas dinámicas, fórmulas clave y reportes que ahorran horas.', c:'Tecnología', i:'data', h:'12 horas', m:'Virtual', bg:'#e3e9ff', fg:'#1f45e0'},
-  {t:'Oratoria y presentaciones', d:'Habla en público con seguridad y estructura mensajes que convencen.', c:'Habilidades blandas', i:'voice', h:'10 horas', m:'Presencial', bg:'#ffe4de', fg:'#d93a1e'},
-  {t:'Marketing digital', d:'Redes sociales, anuncios y métricas para vender más en línea.', c:'Negocios', i:'mkt', h:'16 horas', m:'Virtual', bg:'#fff3c4', fg:'#a87700'},
-  {t:'Programación desde cero', d:'Lógica y primeros proyectos para dar el salto a la tecnología.', c:'Tecnología', i:'code', h:'24 horas', m:'Virtual', bg:'#e3e9ff', fg:'#1f45e0'},
-  {t:'Liderazgo de equipos', d:'Delegar, dar feedback y conducir reuniones productivas.', c:'Habilidades blandas', i:'lead', h:'12 horas', m:'Presencial', bg:'#ffe4de', fg:'#d93a1e'},
-  {t:'Diseño gráfico con Canva', d:'Piezas profesionales para redes y presentaciones sin experiencia previa.', c:'Negocios', i:'art', h:'8 horas', m:'Virtual', bg:'#fff3c4', fg:'#a87700'}
+  {t:'Excel para el trabajo', d:'Tablas dinámicas, fórmulas clave y reportes que ahorran horas.', c:'Tecnología', h:'12 horas', m:'Virtual'},
+  {t:'Oratoria y presentaciones', d:'Habla en público con seguridad y estructura mensajes que convencen.', c:'Habilidades blandas', h:'10 horas', m:'Presencial'},
+  {t:'Marketing digital', d:'Redes sociales, anuncios y métricas para vender más en línea.', c:'Negocios', h:'16 horas', m:'Virtual'},
+  {t:'Programación desde cero', d:'Lógica y primeros proyectos para dar el salto a la tecnología.', c:'Tecnología', h:'24 horas', m:'Virtual'},
+  {t:'Liderazgo de equipos', d:'Delegar, dar feedback y conducir reuniones productivas.', c:'Habilidades blandas', h:'12 horas', m:'Presencial'},
+  {t:'Diseño gráfico con Canva', d:'Piezas profesionales para redes y presentaciones sin experiencia previa.', c:'Negocios', h:'8 horas', m:'Virtual'}
 ];
 const FAQS = [
   ['¿Necesito experiencia previa?', 'No. Cada taller indica su nivel; la mayoría empieza desde lo básico.'],
@@ -361,12 +325,10 @@ let cur = 'Todos';
 
 function renderCourses(){
   grid.innerHTML = COURSES.filter(c => cur === 'Todos' || c.c === cur).map(c => `
-    <article class="course">
-      <div class="ic" style="background:${c.bg};color:${c.fg}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[c.i]}</svg></div>
-      <h3>${esc(c.t)}</h3>
-      <p>${esc(c.d)}</p>
-      <div class="meta"><span>${esc(c.h)}</span><span>${esc(c.m)}</span><span>${esc(c.c)}</span></div>
-      <a href="#contacto" data-course="${esc(c.t)}">Quiero información →</a>
+    <article class="course" style="--cat:${CAT_COLOR[c.c] || '#888'}">
+      <div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>
+      <div class="facts"><span><b>${esc(c.h)}</b></span><span>${esc(c.m)}</span><span>${esc(c.c)}</span></div>
+      <a class="btn btn-marca" href="#contacto" data-course="${esc(c.t)}">Quiero información</a>
     </article>`).join('');
 }
 function renderFilters(){
