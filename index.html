@@ -515,7 +515,7 @@ const WA = '51953873357';
 // Miniatura de cada tarjeta según la categoría
 const ARTE = {
   'Inteligencia artificial': n => `<div class="art art-ia"><span class="pedido">${['Resume este informe en 5 puntos', 'Crea una imagen de mi producto en la playa', 'Escribe 3 ideas de publicación'][n % 3]}</span><span class="respuesta"><i></i><i></i><i></i></span></div>`,
-  'Diseño': n => `<div class="art art-dis"><div class="pieza"><b>${['Nueva<br>colección', 'Taller<br>gratis', 'Abrimos<br>hoy'][n % 3]}</b><span></span></div><div class="paleta">${['#111', '#FF9A1F', '#fff', '#F2541B'].map(c => `<i style="background:${c}"></i>`).join('')}</div></div>`,
+  'Diseño': n => `<div class="art art-dis"><div class="pieza"><b>${['Nueva<br>colección', 'Ideas<br>para hoy', 'Abrimos<br>hoy'][n % 3]}</b><span></span></div><div class="paleta">${['#111', '#FF9A1F', '#fff', '#F2541B'].map(c => `<i style="background:${c}"></i>`).join('')}</div></div>`,
   'Edición': n => `<div class="art art-ed" style="--x:${[46, 62, 34][n % 3]}%"><div class="pista"><i style="flex:3"></i><i style="flex:2;--c:#2CC5CB"></i><i style="flex:4"></i></div><div class="pista"><i style="flex:5;--c:#F2541B"></i><i style="flex:2;--c:#fff"></i></div><div class="pista"><i style="flex:8;--c:#555"></i></div><div class="tiempo"><span>00:00</span><span>00:30</span></div><span class="cabezal"></span></div>`
 };
 const CATS = {
