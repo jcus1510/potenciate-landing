@@ -174,6 +174,9 @@ nav .btn{min-height:46px;padding:0 22px;font-size:16px;box-shadow:none}
 .meta span{display:flex;align-items:center;gap:6px}
 .meta svg{width:18px;height:18px;color:var(--naranja)}
 .course .btn{min-height:50px;width:100%}
+.course .precio-card{flex:none;color:var(--ink);margin:0 0 6px;font-size:22px;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.course .precio-card s{order:-1;font-size:16px;font-weight:500;color:var(--soft)}
+.course .precio-card em{padding:2px 9px;border-radius:999px;background:var(--naranja);color:#111;font:700 13px/1.5 Figtree,sans-serif;font-style:normal}
 
 /* Ficha del curso */
 .ficha{width:min(720px,calc(100vw - 24px));max-height:min(88vh,860px);padding:0;border:0;border-radius:var(--r-lg);background:var(--card);color:var(--ink);box-shadow:var(--shadow);overflow:auto}
@@ -190,7 +193,9 @@ nav .btn{min-height:46px;padding:0 22px;font-size:16px;box-shadow:none}
 .horario+.horario{margin-top:12px}
 .horario p{margin:4px 0 0;font-size:16px}
 .horario .fila{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
-.horario .precio{font-size:20px;font-weight:700}
+.horario .precio{font-size:20px;font-weight:700;text-align:right}
+.horario .precio s{display:block;font-size:15px;font-weight:500;color:var(--soft)}
+.horario .precio em{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--naranja);color:#111;font:700 13px/1.5 Figtree,sans-serif;font-style:normal;vertical-align:middle}
 .horario .btn{min-height:46px;padding:0 20px;font-size:16px}
 .horario details{margin-top:12px}
 
@@ -529,6 +534,11 @@ const FAQS = [
   ['¿Hacen talleres para empresas?', 'Sí, preparamos programas virtuales a medida para equipos.']
 ];
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+// Con descuento: el precio regular tachado encima y cuánto se ahorra
+const soles = n => `S/ ${n.toFixed(2)}`;
+const precio = i => i.precioRegularSoles
+  ? `<s aria-label="Precio regular ${soles(i.precioRegularSoles)}">${soles(i.precioRegularSoles)}</s>${soles(i.precioSoles)}<em>-${Math.round((1 - i.precioSoles / i.precioRegularSoles) * 100)}%</em>`
+  : soles(i.precioSoles);
 let cats = ['Todos', ...new Set(COURSES.map(c => c.c))];
 // Las fechas llegan como 2027-01-11; en UTC para que no cambien según el país de quien mira
 const fecha = f => new Intl.DateTimeFormat('es-PE', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}).format(new Date(`${f}T00:00:00Z`));
@@ -549,6 +559,7 @@ function renderCourses(){
         <h3>${esc(c.t)}</h3>
         <p>${esc(c.d)}</p>
         <div class="meta"><span><svg aria-hidden="true"><use href="#i-clock"/></svg>${esc(c.h)}</span><span><svg aria-hidden="true"><use href="#i-live"/></svg>${c.inicios?.length ? `Inicia ${fecha(c.inicios[0].fechaInicio)}` : 'En vivo'}</span></div>
+        ${c.inicios?.length ? `<p class="precio-card">${precio(c.inicios[0])}</p>` : ''}
         ${c.id ? `<button type="button" class="btn btn-tinta" data-ficha="${esc(c.id)}">Ver horarios y temario</button>` : `<a class="btn btn-tinta" href="#contacto" data-course="${esc(c.t)}">Quiero información</a>`}
       </div>
     </article>`;
@@ -583,7 +594,7 @@ function pintarFicha(){
   const c = abierto;
   const horarios = c.inicios.map((i, n) => `
     <div class="horario">
-      <div class="fila"><div><strong>Inicia ${esc(fecha(i.fechaInicio))}</strong><p>${esc(i.horario)}</p>${i.profesores.length ? `<p>Con ${esc(i.profesores.join(', '))}</p>` : ''}</div><span class="precio">${i.completo ? 'Completo' : `S/ ${i.precioSoles.toFixed(2)}`}</span></div>
+      <div class="fila"><div><strong>Inicia ${esc(fecha(i.fechaInicio))}</strong><p>${esc(i.horario)}</p>${i.profesores.length ? `<p>Con ${esc(i.profesores.join(', '))}</p>` : ''}</div><span class="precio">${i.completo ? 'Completo' : precio(i)}</span></div>
       ${i.clases.length ? `<details><summary>Ver las ${i.clases.length} clases</summary>${sesiones(i.clases)}</details>` : ''}
       <p><a class="btn btn-naranja" href="#contacto" data-inicio="${n}">${i.completo ? 'Avísenme si se libera un cupo' : 'Quiero este horario'}</a></p>
     </div>`).join('') || '<p>Aún no hay fechas publicadas. Escríbenos y te avisamos de la próxima.</p><p><a class="btn btn-naranja" href="#contacto" data-inicio="">Avísenme</a></p>';
